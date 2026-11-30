@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CheckMate</title>
+<style>
+:root{--felt:#0f2a22;--felt2:#183d31;--brass:#c9a24d;--ink:#f1ead8}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:radial-gradient(ellipse at 70% 30%,var(--felt2),var(--felt) 65%);color:var(--ink);font-family:Georgia,"Palatino Linotype",serif;display:flex;align-items:center;justify-content:center;padding:24px;overflow-x:hidden}
+.hero{display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap;max-width:960px}
+.text{max-width:420px}
+h1{font-size:clamp(3rem,10vw,5.5rem);font-weight:400;line-height:1;letter-spacing:-.01em}
+h1 span{color:var(--brass);font-style:italic}
+p{margin:18px 0 28px;font-size:1.15rem;line-height:1.65;color:rgba(241,234,216,.85)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+a{font:inherit;text-decoration:none;padding:13px 22px;border-radius:6px;border:1px solid var(--brass);color:var(--ink);transition:background .15s,color .15s}
+a.main{background:var(--brass);color:#1b140a;font-weight:700}
+a:hover{background:rgba(201,162,77,.2)}a.main:hover{background:#dcb762}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.mini{--s:min(80vw,320px);width:var(--s);aspect-ratio:1;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);border:7px solid #3a2616;border-radius:6px;box-shadow:0 0 0 2px var(--brass),0 30px 60px rgba(0,0,0,.55);transform:rotate(-4deg);overflow:hidden}
+.mini div{display:flex;align-items:center;justify-content:center;font-size:calc(var(--s)/10.5);line-height:1}
+.l{background:#ebd8b0}.d{background:#9a6b43}
+.w{color:#fffaf0;text-shadow:0 0 2px #000,0 0 2px #000}.b{color:#17120d}
+</style>
+</head>
+<body>
+<main class="hero">
+  <div class="text">
+    <h1>Check<span>Mate</span></h1>
+    <p>Classic chess in your browser. Full rules including castling, en passant and promotion. Play the computer, or pass the screen to a friend.</p>
+    <div class="cta">
+      <a class="main" href="index.html?mode=ai">Play the computer</a>
+      <a href="index.html?mode=two">Play a friend</a>
+    </div>
+  </div>
+  <div class="mini" id="mini" aria-hidden="true"></div>
+</main>
+<script>
+const rows="rnbqkbnr/pp3ppp/2p5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R".split("/");
+const G={k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"};
+let h="";
+rows.forEach((row,r)=>{let c=0;for(const ch of row){
+  if(ch>="1"&&ch<="8"){for(let i=0;i<+ch;i++)h+=`<div class="${(r+c++)%2?"d":"l"}"></div>`}
+  else h+=`<div class="${(r+c++)%2?"d":"l"}"><span class="${ch<"a"?"w":"b"}">${G[ch.toLowerCase()]}</span></div>`}});
+document.getElementById("mini").innerHTML=h;
+</script>
+</body>
+</html>
